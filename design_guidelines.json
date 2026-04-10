@@ -1,0 +1,116 @@
+{
+  "theme": "LIGHT",
+  "archetype": "Archetype 4 (Swiss & High-Contrast)",
+  "emotional_tone": "Authoritative, Objective, Urgent, Functional",
+  "design_philosophy": "Swiss Brutalism applied to utility and data. High contrast, naked data, stark borders, and a focus on clarity over decoration. Color is used strictly to communicate state (Safe vs Warning vs Danger) and not for aesthetics.",
+  "colors": {
+    "background": {
+      "base": "#FFFFFF",
+      "surface": "#F9FAFB",
+      "inverted": "#0A0A0A"
+    },
+    "text": {
+      "primary": "#0A0A0A",
+      "secondary": "#52525B",
+      "inverted": "#FFFFFF",
+      "danger": "#FF3B30",
+      "warning": "#FFCC00"
+    },
+    "accents": {
+      "danger": "#FF3B30",
+      "warning": "#FFCC00",
+      "safe": "#000000",
+      "border": "#0A0A0A"
+    },
+    "rules": [
+      "Never use pure #000000, use #0A0A0A (Deep Obsidian).",
+      "Never use gradients. Flat colors only.",
+      "Color indicates function. 90% of the UI should be monochrome, leaving color exclusively for high decibel warnings and primary actions."
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Cabinet Grotesk",
+      "body": "IBM Plex Mono",
+      "data": "JetBrains Mono"
+    },
+    "scales": {
+      "h1_hero": "text-5xl sm:text-6xl tracking-tighter font-black",
+      "h2_section": "text-3xl sm:text-4xl tracking-tight font-bold",
+      "h3_widget": "text-xl sm:text-2xl tracking-tight font-bold",
+      "body": "text-base leading-relaxed",
+      "data_large": "text-7xl sm:text-8xl tracking-tighter font-black"
+    },
+    "rules": [
+      "NO INTER. DO NOT USE INTER OR ROBOTO FOR HEADINGS.",
+      "All headings must have tight letter spacing.",
+      "Overlines and labels must be uppercase, tiny, with wide spacing (tracking-[0.2em]).",
+      "Data readouts (like lat/long or dB numbers) must use monospace fonts."
+    ]
+  },
+  "spacing_and_layout": {
+    "grid_system": "The 'Control Room' Grid",
+    "base_spacing": "Generous spacing philosophy. Default padding for containers is p-6 or p-8.",
+    "border_radius": "rounded-none",
+    "patterns": [
+      "Use 'Grid Borders' style: visible 1px borders (border-black) separating sections.",
+      "No drop shadows for depth, use solid 4px offset shadows for buttons (e.g., shadow-[4px_4px_0px_#0A0A0A]) to emphasize brutalist tactile feel.",
+      "Mobile-first responsive. Use col-span-1 on mobile, scaling up to 2 or 3 columns on tablet/desktop."
+    ]
+  },
+  "surfaces": {
+    "cards": "Flat background, strict 1px solid border (border-black), no blur, no rounded corners. Solid and geometric.",
+    "header": "Solid background with a hard 1px bottom border. No glassmorphism here, this is a utility.",
+    "buttons": "High contrast blocks. Default is black background with white text. Hover state: invert colors (white bg, black text, black border) or translate up slightly (-translate-y-1)."
+  },
+  "motion_and_interactions": {
+    "hover_states": "Hard transitions. No soft fades. Invert colors or use sharp scale/translate transforms.",
+    "meter_animation": "Use Framer Motion to make the decibel gauge jitter rapidly to reflect real-time sound, creating tension.",
+    "transitions": "Fast and snappy. duration-150 ease-out."
+  },
+  "components": {
+    "shadcn_customization": [
+      "Override all border-radius to 0 (rounded-none).",
+      "Increase border thickness to 2px for inputs and active states.",
+      "Remove soft box-shadows. Replace with hard offset shadows or 0 shadow.",
+      "Use explicit border colors (border-black) instead of subtle grays."
+    ],
+    "meter": "Do not use a generic radial progress. Build a massive typography-led readout (e.g., '72 dB') that changes color (Black -> Yellow -> Red) and scale dynamically based on sound levels.",
+    "heatmap": "Embed a map (react-map-gl or similar) with a custom monochrome map style (black and white roads) and stark red/yellow blobs for noise data.",
+    "prediction_chart": "Use Recharts. Line chart with sharp edges (step line or straight lines, no bezier curves). Thick strokes."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "onboarding_noise",
+        "url": "https://static.prod-images.emergentagent.com/jobs/9a13760e-5705-473c-bdfd-0e01a959cdd5/images/f479d49d52d9f03acc54d230eea7327101c85de92d385917e526c6ddbc96e2ba.png",
+        "description": "Abstract representation of urban noise pollution, high contrast red and black sound waves. Use for onboarding or error states."
+      },
+      {
+        "category": "onboarding_calm",
+        "url": "https://static.prod-images.emergentagent.com/jobs/9a13760e-5705-473c-bdfd-0e01a959cdd5/images/5b3444fe30e551779d058377230533a1b64f09a27e175b8cf3d9f98129239a2e.png",
+        "description": "Abstract representation of a quiet city. Use for success states or when decibel levels are low."
+      },
+      {
+        "category": "map_heat_texture",
+        "url": "https://static.prod-images.emergentagent.com/jobs/9a13760e-5705-473c-bdfd-0e01a959cdd5/images/868eb0680dfa497b4c1a81049cf70e440c05919bd752514602fc41ded714efe5.png",
+        "description": "Minimalist map texture. Can be used as a background texture behind the heatmap if the live map fails to load."
+      }
+    ]
+  },
+  "libraries": {
+    "icons": "@phosphor-icons/react (Duotone or Bold weights to match thick typography)",
+    "charts": "recharts",
+    "animation": "framer-motion",
+    "map": "react-map-gl (Use a brutalist custom style)"
+  },
+  "instructions_to_main_agent": [
+    "Install and use 'Cabinet Grotesk' for all headings. Install 'JetBrains Mono' for all data readouts.",
+    "Make the app look like a Swiss technical instrument, not a standard SaaS template. Heavy use of grid lines, monospace data labels, and oversized typography.",
+    "The primary screen should be dominated by the real-time dB meter.",
+    "Threshold rules: <70 dB = Safe (Black/White), 70-85 dB = Warning (Yellow #FFCC00), >85 dB = Danger (Red #FF3B30).",
+    "When Danger threshold is crossed, trigger the 'Send Complaint Email' workflow automatically or show a massive CTA.",
+    "Ensure all interactive elements have data-testid attributes.",
+    "Override default shadcn component styles to remove border-radius and add sharp 1px/2px solid black borders."
+  ]
+}
